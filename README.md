@@ -53,11 +53,30 @@ PostgreSQL data is kept in the `postgres_data` named volume.
 
 ---
 
-## Running Django
+## Django API
 
-### To run migration
+### Create the database tables and an administrator
 
----
+```sh
+docker compose exec api python manage.py migrate
+```
 
-## running PostgreSQL
+### Create the database tables and an administrator
+creating superuser will require input email and password!
+```sh
+docker compose exec api python manage.py createsuperuser
+```
+
+### Authentication endpoints
+
+All endpoints are under `/api/auth/`:
+
+ _________________________________________________________________________________________
+| Method |       Endpoint        |                        Purpose                         |
+| ------ | --------------------- | ------------------------------------------------------ |
+| `POST` | `/api/auth/register/` | Create an employee account                             |
+| `POST` | `/api/auth/login/`    | Return access and refresh tokens                       |
+| `POST` | `/api/auth/refresh/`  | Rotate the refresh token and return a new access token |
+| `POST` | `/api/auth/logout/`   | Revoke the authenticated user's refresh token          |
+
 

@@ -38,6 +38,69 @@ The system should provide a complete workflow from leave request submission to m
 ### Database
 - PostgreSQL
 
+#### Database schema explain
+- user has a role (employee, manager, admin) from table `roles`
+- employee is a user
+- employee belongs to a department
+- employee can have multiple leave requests
+- leave request has a leave type from table `leave_types`
+- every leave request has a request decision in table `request_decisions`
+- every request decision i made by an employee from table `employees` with role manager
+
+#### Database Schema
+Roles:
+- id (PK)
+- name (employee, manager, admin)
+
+Users:
+- id (PK)
+- email
+- password
+- role_id (FK to Roles.id)
+
+Departments:
+- id (PK)
+- name
+
+Employees:
+- id (PK)
+- user_id (FK to Users.id)
+- department_id (FK to Departments.id)
+- first_name
+- last_name
+
+LeaveTypes:
+- id (PK)
+- name
+- permitted_days_per_year
+- description
+
+LeaveRequests:
+- id (PK)
+- employee_id (FK to Employees.id)
+- leave_type_id (FK to LeaveTypes.id)
+- start_date
+- end_date
+- total _days
+- reason
+
+RequestDecisions:
+- id (PK)
+- leave_request_id (FK to LeaveRequests.id)
+- approver (FK to Employees.id)
+- status (pending, approved, rejected)
+- comments
+
+#### Database Relationships
+- role has many users, user has only one role
+- user is an employee
+- employee belongs to a department only
+- employee has many leave requests
+- one leave request belongs to an employee only
+- each leave request has one leave type only
+- each leave request has one request decision only
+- each request decision is made by one employee with role manager only
+
 ### Authentication
 - JWT Authentication
 - Role-based authorization
@@ -62,9 +125,9 @@ The developer has prior experience with React but limited experience with:
 
 When generating code:
 
-- Prefer intermediate level solutions.
+- Prefer beginner level solutions.
 - Explain Django conventions when relevant.
-- Include comments for non-obvious Django logic.
+- Include comments to explain the purpose and functionality of the code
 - Avoid overly complex patterns or premature optimization.
 - Favor readability and maintainability.
 

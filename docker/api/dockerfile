@@ -16,7 +16,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY api/. .
 
 # Expose the project to other containers
-EXPOSE 8000
+EXPOSE 8080
 
 # Start the Django project on container startup
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8080"]

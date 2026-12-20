@@ -33,7 +33,7 @@ services:
     build: 
       context: .
       dockerfile: ./docker/api/dockerfile
-    command: python manage.py runserver 0.0.0.0:8081
+    command: python manage.py runserver 0.0.0.0:8080
     volumes:
       - ./api:/var/www/LeaveMgtApp/api
       - ./docker/api:/var/www/LeaveMgtApp/docker/api
