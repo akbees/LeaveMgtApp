@@ -1,11 +1,9 @@
-from rest_framework import status, serializers
+from rest_framework import status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from rest_framework_simplejwt.exceptions import TokenError
-from rest_framework_simplejwt.tokens import RefreshToken
 
-from .serializers import RegisterEmployeeSerializer
+from .serializers import RegisterEmployeeSerializer, LogoutSerializer
 
 
 class RegisterEmployeeView(APIView):
@@ -34,26 +32,6 @@ class RegisterEmployeeView(APIView):
             },
             status=status.HTTP_201_CREATED,
         )
-
-
-class LogoutSerializer(serializers.Serializer):
-    refresh = serializers.CharField()
-
-    def validate_refresh(self, value):
-        try:
-            token = RefreshToken(value)
-        except TokenError as exc:
-            raise serializers.ValidationError(
-                "The refresh token is invalid, expired, or already revoked."
-            ) from exc
-
-        authenticated_user = self.context["request"].user
-        if str(token.get("user_id")) != str(authenticated_user.pk):
-            raise serializers.ValidationError(
-                "This refresh token does not belong to the authenticated user."
-            )
-
-        return token
 
 
 class LogoutView(APIView):
