@@ -1,0 +1,12 @@
+{
+  "name": "Django Development",
+  "dockerComposeFile": "../../compose.yaml",
+  "service": "api",
+  "workspaceFolder": "/var/www/LeaveMgtApp/api",
+  "shutdownAction": "none",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-python.vscode-pylance", "ms-python.black-formatter"]
+    }
+  }
+}
