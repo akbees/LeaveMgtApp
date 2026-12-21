@@ -1,0 +1,12 @@
+{
+  "name": "React Development",
+  "dockerComposeFile": "../../compose.yaml",
+  "service": "ui",
+  "workspaceFolder": "/var/www/LeaveMgtApp/ui",
+  "shutdownAction": "none",
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"]
+    }
+  }
+}
