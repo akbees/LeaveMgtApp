@@ -1,0 +1,19 @@
+FROM node:22-alpine
+
+# Defines the working directory inside the container.
+WORKDIR /var/www/LeaveMgtApp/ui
+
+# package files to the container in /var/www/LeaveMgtApp/ui
+COPY ui/package*.json ./
+
+# Install dependencies using npm ci for a clean install
+RUN npm ci
+
+# Copy the entire React project into the container at /var/www/LeaveMgtApp/ui
+COPY ui/ .
+
+# Expose the project to other containers
+EXPOSE 5173
+
+# Start the React project on container startup
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
