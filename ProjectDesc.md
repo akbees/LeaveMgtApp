@@ -138,6 +138,7 @@ The following features are prioritized for the initial release:
 - Employee request for leave of type they are not entitled to take
 - Overlapping leave requests
 - Invalid date ranges
+- department might not have a user assigned as manager
 
 ---
 
@@ -183,5 +184,7 @@ Refer to the ER diagram (erD.png) for entity relationships.
 
 ### Authentication
 - JWT Authentication
+- Access token validity = 5 minutes
+- Refresh token validity = 1 day
 
 ---

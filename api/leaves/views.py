@@ -9,8 +9,7 @@ from .models import LeaveType, LeaveRequest, RequestDecision
 from .serializers import (
     LeaveTypeSerializer,
     ManagerSerializer,
-    EmployeeLeaveRequestListSerializer,
-    ManagerLeaveRequestListSerializer,
+    LeaveRequestListSerializer,
     CreateLeaveRequestSerializer,
     LeaveRequestDetailSerializer,
     MakeRequestDecisionSerializer,
@@ -26,9 +25,7 @@ class LeaveTypeListView(APIView):
         leave_types = LeaveType.objects.order_by("name")
         serializer = LeaveTypeSerializer(leave_types, many=True)
 
-        return Response(
-            {"data": {"leaveTypes": serializer.data}}, status=status.HTTP_200_OK
-        )
+        return Response({"leaveTypes": serializer.data}, status=status.HTTP_200_OK)
 
 
 class ManagerListView(APIView):
@@ -46,7 +43,7 @@ class ManagerListView(APIView):
         serializer = ManagerSerializer(managers, many=True)
 
         return Response(
-            {"data": {"managers": serializer.data}},
+            {"managers": serializer.data},
             status=status.HTTP_200_OK,
         )
 
@@ -72,16 +69,14 @@ class CreateLeaveRequestView(APIView):
 
         return Response(
             {
-                "data": {
-                    "leaveRequest": {
-                        "id": leave_request.id,
-                        "leaveType": leave_request.leave_type.name,
-                        "StartDate": leave_request.start_date,
-                        "EndDate": leave_request.end_date,
-                        "TotalDays": leave_request.total_days,
-                        "Reason": leave_request.reason,
-                        "status": "pending",
-                    }
+                "leaveRequest": {
+                    "id": leave_request.id,
+                    "leaveType": leave_request.leave_type.name,
+                    "StartDate": leave_request.start_date,
+                    "EndDate": leave_request.end_date,
+                    "TotalDays": leave_request.total_days,
+                    "Reason": leave_request.reason,
+                    "status": "pending",
                 }
             },
             status=status.HTTP_201_CREATED,
@@ -104,21 +99,12 @@ class LeaveRequestListView(APIView):
             "decision__approver__department",
         )
 
-        role = request.user.role.name
-
-        if role == Role.Name.MANAGER:
-            requests = requests.filter(decision__approver=employee)
-            serializer_class = ManagerLeaveRequestListSerializer
-
-        if role == Role.Name.Employee:
-            requests = requests.filter(employee=employee)
-            serializer_class = EmployeeLeaveRequestListSerializer
-
+        serializer_class = LeaveRequestListSerializer
         requests = requests.order_by("-start_date", "-id")
         serializer = serializer_class(requests, many=True)
 
         return Response(
-            {"data": {"leaveRequests": serializer.data}},
+            {"leaveRequests": serializer.data},
             status=status.HTTP_200_OK,
         )
 
@@ -151,11 +137,11 @@ class LeaveRequestDetailView(APIView):
 
         if role == Role.Name.EMPLOYEE:
             leave_requests = leave_requests.filter(employee=employee)
-            serializer_class = EmployeeLeaveRequestListSerializer
+            serializer_class = LeaveRequestListSerializer
 
         if role == Role.Name.MANAGER:
             leave_requests = leave_requests.filter(decision__approver=employee)
-            serializer_class = ManagerLeaveRequestListSerializer
+            serializer_class = LeaveRequestListSerializer
 
         try:
             leave_request = leave_requests.get(id=leave_request_id)
@@ -165,7 +151,7 @@ class LeaveRequestDetailView(APIView):
         serializer = LeaveRequestDetailSerializer(leave_request)
 
         return Response(
-            {"data": {"leaveRequest": serializer.data}},
+            {"leaveRequest": serializer.data},
             status=status.HTTP_200_OK,
         )
 
@@ -210,13 +196,11 @@ class RequestDecisionView(APIView):
 
         return Response(
             {
-                "data": {
-                    "requestDecision": {
-                        "id": decision.id,
-                        "status": decision.status,
-                        "comments": decision.comments,
-                        "approver": EmployeeSummarySerializer(decision.approver).data,
-                    }
+                "requestDecision": {
+                    "id": decision.id,
+                    "status": decision.status,
+                    "comments": decision.comments,
+                    "approver": EmployeeSummarySerializer(decision.approver).data,
                 }
             },
             status=status.HTTP_200_OK,

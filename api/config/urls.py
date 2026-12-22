@@ -18,7 +18,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
-from accounts.views import LogoutView, RegisterEmployeeView
+from accounts.views import DepartmentListView, LogoutView, RegisterEmployeeView
 from leaves.views import (
     LeaveTypeListView,
     ManagerListView,
@@ -59,6 +59,12 @@ urlpatterns = [
         name="logout",
     ),
     path(
+        # to get list of departments
+        "api/departments/",
+        DepartmentListView.as_view(),
+        name="department-list",
+    ),
+    path(
         # to get list of leave types
         "api/leave-types/",
         LeaveTypeListView.as_view(),
@@ -72,7 +78,7 @@ urlpatterns = [
     ),
     path(
         # for employee to make leave request
-        "api/new-leave-requests/",
+        "api/new-leave-request/",
         CreateLeaveRequestView.as_view(),
         name="leave-request-list",
     ),
@@ -86,7 +92,7 @@ urlpatterns = [
     ),
     path(
         # get leave request detail
-        "api/leave-requests/<int:leave_request_id>/",
+        "api/leave-request/<int:leave_request_id>/",
         LeaveRequestDetailView.as_view(),
         name="leave-request-detail",
     ),
