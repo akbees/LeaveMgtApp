@@ -1,8 +1,14 @@
 from rest_framework import serializers
 from django.db import transaction
 from django.db.models import Sum
-from accounts.models import Employee, Role
+from accounts.models import Employee, Role, User
 from .models import LeaveType, LeaveRequest, RequestDecision
+
+
+class UserIdSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ("id",)
 
 
 class LeaveTypeSerializer(serializers.ModelSerializer):
@@ -12,26 +18,25 @@ class LeaveTypeSerializer(serializers.ModelSerializer):
 
 
 class ManagerSerializer(serializers.ModelSerializer):
+    user = UserIdSerializer(read_only=True)
     department = serializers.CharField(source="department.name", read_only=True)
 
     class Meta:
         model = Employee
-        fields = ("id", "first_name", "last_name", "department")
+        fields = ("id", "user", "first_name", "last_name", "department")
 
 
 class EmployeeSummarySerializer(serializers.ModelSerializer):
+    user = UserIdSerializer(read_only=True)
     department = serializers.CharField(source="department.name", read_only=True)
 
     class Meta:
         model = Employee
-        fields = ("id", "first_name", "last_name", "department")
+        fields = ("id", "user", "first_name", "last_name", "department")
 
 
 class RequestDecisionDetailSerializer(serializers.ModelSerializer):
-    approver = EmployeeSummarySerializer(
-        source="approver",
-        read_only=True,
-    )
+    approver = EmployeeSummarySerializer(read_only=True)
 
     class Meta:
         model = RequestDecision
@@ -41,6 +46,7 @@ class RequestDecisionDetailSerializer(serializers.ModelSerializer):
 
 class LeaveRequestListSerializer(serializers.ModelSerializer):
     leave_type = LeaveTypeSerializer(read_only=True)
+    employee = EmployeeSummarySerializer(read_only=True)
     decision = RequestDecisionDetailSerializer(read_only=True)
 
     class Meta:
@@ -48,6 +54,7 @@ class LeaveRequestListSerializer(serializers.ModelSerializer):
         fields = (
             "id",
             "leave_type",
+            "employee",
             "start_date",
             "end_date",
             "total_days",
@@ -55,19 +62,6 @@ class LeaveRequestListSerializer(serializers.ModelSerializer):
             "decision",
         )
         read_only_fields = fields
-
-
-class ManagerLeaveRequestListSerializer(LeaveRequestListSerializer):
-    employee = EmployeeSummarySerializer(read_only=True)
-
-    class Meta(LeaveRequestListSerializer.Meta):
-        fields = LeaveRequestListSerializer.Meta.fields + ("employee",)
-
-
-class EmployeeLeaveRequestListSerializer(LeaveRequestListSerializer):
-
-    class Meta(LeaveRequestListSerializer.Meta):
-        fields = LeaveRequestListSerializer.Meta.fields + ("approver",)
 
 
 class CreateLeaveRequestSerializer(serializers.Serializer):
@@ -164,6 +158,7 @@ class CreateLeaveRequestSerializer(serializers.Serializer):
 
 class LeaveRequestDetailSerializer(serializers.ModelSerializer):
     leave_type = LeaveTypeSerializer(read_only=True)
+    employee = EmployeeSummarySerializer(read_only=True)
     decision = RequestDecisionDetailSerializer(read_only=True)
 
     class Meta:
@@ -171,6 +166,7 @@ class LeaveRequestDetailSerializer(serializers.ModelSerializer):
         fields = (
             "id",
             "leave_type",
+            "employee",
             "start_date",
             "end_date",
             "total_days",

@@ -1,0 +1,274 @@
+[
+  {
+    "model": "accounts.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$YebsztqBO7OI4xcGZWA5h7$5HZH+qMIJ1F2VPKB1Bh2Y2gG8r1059tld8CrXuaRxXE=",
+      "last_login": null,
+      "is_superuser": false,
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-21T00:00:00Z",
+      "email": "taylor.manager@lma.com",
+      "role": 2
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$YebsztqBO7OI4xcGZWA5h7$5HZH+qMIJ1F2VPKB1Bh2Y2gG8r1059tld8CrXuaRxXE=",
+      "last_login": null,
+      "is_superuser": false,
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-21T00:00:00Z",
+      "email": "jordan.employee@lma.com",
+      "role": 3
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$YebsztqBO7OI4xcGZWA5h7$5HZH+qMIJ1F2VPKB1Bh2Y2gG8r1059tld8CrXuaRxXE=",
+      "last_login": null,
+      "is_superuser": false,
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-21T00:00:00Z",
+      "email": "casey.employee@lma.com",
+      "role": 3
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 5,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$YebsztqBO7OI4xcGZWA5h7$5HZH+qMIJ1F2VPKB1Bh2Y2gG8r1059tld8CrXuaRxXE=",
+      "last_login": null,
+      "is_superuser": false,
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-21T00:00:00Z",
+      "email": "avery.employee@lma.com",
+      "role": 3
+    }
+  },
+  {
+    "model": "accounts.employee",
+    "pk": 1,
+    "fields": {
+      "user": 2,
+      "first_name": "Taylor",
+      "last_name": "Reed",
+      "department": 1
+    }
+  },
+  {
+    "model": "accounts.employee",
+    "pk": 2,
+    "fields": {
+      "user": 3,
+      "first_name": "Jordan",
+      "last_name": "Blake",
+      "department": 1
+    }
+  },
+  {
+    "model": "accounts.employee",
+    "pk": 3,
+    "fields": {
+      "user": 4,
+      "first_name": "Casey",
+      "last_name": "Morgan",
+      "department": 1
+    }
+  },
+  {
+    "model": "accounts.employee",
+    "pk": 4,
+    "fields": {
+      "user": 5,
+      "first_name": "Avery",
+      "last_name": "Parker",
+      "department": 1
+    }
+  },
+  {
+    "model": "leaves.leaverequest",
+    "pk": 2,
+    "fields": {
+      "employee": 2,
+      "leave_type": 1,
+      "start_date": "2026-01-11",
+      "end_date": "2026-01-13",
+      "total_days": 3,
+      "reason": "Family commitment"
+    }
+  },
+  {
+    "model": "leaves.requestdecision",
+    "pk": 2,
+    "fields": {
+      "leave_request": 2,
+      "approver": 1,
+      "status": "approved",
+      "comments": ""
+    }
+  },
+  {
+    "model": "leaves.leaverequest",
+    "pk": 3,
+    "fields": {
+      "employee": 3,
+      "leave_type": 2,
+      "start_date": "2026-02-03",
+      "end_date": "2026-02-04",
+      "total_days": 2,
+      "reason": "Medical appointment and recovery"
+    }
+  },
+  {
+    "model": "leaves.requestdecision",
+    "pk": 3,
+    "fields": {
+      "leave_request": 3,
+      "approver": 1,
+      "status": "approved",
+      "comments": "Approved. Wishing you a speedy recovery."
+    }
+  },
+  {
+    "model": "leaves.leaverequest",
+    "pk": 4,
+    "fields": {
+      "employee": 4,
+      "leave_type": 1,
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-05",
+      "total_days": 5,
+      "reason": "Planned personal time"
+    }
+  },
+  {
+    "model": "leaves.requestdecision",
+    "pk": 4,
+    "fields": {
+      "leave_request": 4,
+      "approver": 1,
+      "status": "approved",
+      "comments": "Please choose dates that do not overlap with the team release."
+    }
+  },
+  {
+    "model": "leaves.leaverequest",
+    "pk": 5,
+    "fields": {
+      "employee": 2,
+      "leave_type": 1,
+      "start_date": "2026-04-12",
+      "end_date": "2026-04-14",
+      "total_days": 3,
+      "reason": "Travel"
+    }
+  },
+  {
+    "model": "leaves.requestdecision",
+    "pk": 5,
+    "fields": {
+      "leave_request": 5,
+      "approver": 1,
+      "status": "approved",
+      "comments": ""
+    }
+  },
+  {
+    "model": "leaves.leaverequest",
+    "pk": 6,
+    "fields": {
+      "employee": 2,
+      "leave_type": 2,
+      "start_date": "2026-05-06",
+      "end_date": "2026-05-07",
+      "total_days": 2,
+      "reason": "Medical treatment"
+    }
+  },
+  {
+    "model": "leaves.requestdecision",
+    "pk": 6,
+    "fields": {
+      "leave_request": 6,
+      "approver": 1,
+      "status": "approved",
+      "comments": "approved."
+    }
+  },
+  {
+    "model": "leaves.leaverequest",
+    "pk": 7,
+    "fields": {
+      "employee": 2,
+      "leave_type": 3,
+      "start_date": "2026-06-02",
+      "end_date": "2026-06-03",
+      "total_days": 2,
+      "reason": "Personal matter"
+    }
+  },
+  {
+    "model": "leaves.requestdecision",
+    "pk": 7,
+    "fields": {
+      "leave_request": 7,
+      "approver": 1,
+      "status": "approved",
+      "comments": "Please provide additional details for this unpaid leave request."
+    }
+  },
+  {
+    "model": "leaves.leaverequest",
+    "pk": 8,
+    "fields": {
+      "employee": 2,
+      "leave_type": 1,
+      "start_date": "2026-07-20",
+      "end_date": "2026-07-22",
+      "total_days": 3,
+      "reason": "Family vacation"
+    }
+  },
+  {
+    "model": "leaves.requestdecision",
+    "pk": 8,
+    "fields": {
+      "leave_request": 8,
+      "approver": 1,
+      "status": "approved",
+      "comments": ""
+    }
+  },
+  {
+    "model": "leaves.leaverequest",
+    "pk": 9,
+    "fields": {
+      "employee": 2,
+      "leave_type": 1,
+      "start_date": "2026-08-10",
+      "end_date": "2026-08-14",
+      "total_days": 5,
+      "reason": "Summer vacation"
+    }
+  },
+  {
+    "model": "leaves.requestdecision",
+    "pk": 9,
+    "fields": {
+      "leave_request": 9,
+      "approver": 1,
+      "status": "approved",
+      "comments": "Approved."
+    }
+  }
+]
