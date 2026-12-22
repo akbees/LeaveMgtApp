@@ -5,7 +5,7 @@ def seed_departments(apps, schema_editor):
     DepartmentModel = apps.get_model("accounts", "Department")
     database = schema_editor.connection.alias
 
-    for name in ("it", "finance", "hr", "marketing"):
+    for name in ("it", "hr", "finance", "marketing"):
         DepartmentModel.objects.using(database).get_or_create(name=name)
 
 
